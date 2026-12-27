@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-leaf-50: #f2f9f1;
+  --color-leaf-100: #e1f1de;
+  --color-leaf-200: #c3e3bf;
+  --color-leaf-300: #97cd91;
+  --color-leaf-400: #67b05f;
+  --color-leaf-500: #44933d;
+  --color-leaf-600: #32762d;
+  --color-leaf-700: #2a5d27;
+  --color-leaf-800: #244b22;
+  --color-leaf-900: #1f3e1e;
+  --color-soil-50: #faf7f2;
+  --color-soil-100: #f3ede2;
+  --color-soil-200: #e6d9c3;
+  --color-soil-800: #4a3b2a;
+  --color-soil-900: #2d2419;
+}
+
+html {
+  font-feature-settings: "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-soil-50 text-soil-900 font-sans;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(103, 176, 95, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(230, 217, 195, 0.6), transparent 60%);
+  background-attachment: fixed;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="range"] {
+  @apply w-full h-2 rounded-full appearance-none bg-soil-200 cursor-pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none size-5 rounded-full bg-white border-2 border-leaf-500 shadow-md;
+}
+input[type="range"]::-moz-range-thumb {
+  @apply size-5 rounded-full bg-white border-2 border-leaf-500 shadow-md;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
